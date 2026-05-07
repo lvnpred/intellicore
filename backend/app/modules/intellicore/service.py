@@ -19,7 +19,7 @@ class IntelliCoreService:
             raise ServiceError(f"{operation} failed: {exc}") from exc
 
     def diff(self, left: Any, right: Any) -> dict:
-        logger.info("diff: left_keys={} right_keys={}", len(left or {}), len(right or {}))
+        logger.info("diff: left_keys={} right_keys={}", len(left), len(right))
         result = self._execute("diff", left=left, right=right)
         logger.debug("diff: {} change(s)", result.get("data", {}).get("count", 0))
         return result
