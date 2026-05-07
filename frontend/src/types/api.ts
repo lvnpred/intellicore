@@ -32,7 +32,7 @@ export interface OperationResponse<T> {
   metadata: Record<string, unknown>
 }
 
-// ── per-operation data shapes ────────────────────────────────────────────────────────────────────
+// ── per-operation data shapes ───────────────────────────────────────────────
 
 export interface DiffData {
   tree: DiffChange[]
@@ -65,8 +65,8 @@ export interface SectionCounts {
 }
 
 export interface A2ASection {
-  added: Record<string, unknown>[]
-  removed: Record<string, unknown>[]
+  added: unknown[]    // objects for keyed sections (skills/tools), strings for value sections (capabilities)
+  removed: unknown[]
   updated: Array<{ id: string; changes: DiffChange[] }>
   counts: SectionCounts
 }

@@ -1,7 +1,7 @@
 import { useState, useCallback } from 'react'
 import JsonEditor from '../components/shared/JsonEditor'
 import RunButton from '../components/shared/RunButton'
-import A2AResult from '../components/results/A2AResult'
+import A2AAnnotatedView from '../components/results/A2AAnnotatedView'
 import { fetchA2ADiff } from '../api/client'
 import type { OperationResponse, A2AData } from '../types/api'
 import { A2A_CARD_V1, A2A_CARD_V2 } from '../constants/samples'
@@ -34,13 +34,16 @@ export default function A2ACardDiffTab() {
       <div>
         <h2 className="text-lg font-bold text-white">A2A Agent Card Diff</h2>
         <p className="text-sm text-gray-400 mt-1">
-          Compare two agent card versions. Skills, capabilities, and tools are diffed by identity — shows added, removed, and updated items with full VS Code side-by-side view.
+          Paste two agent card versions. The result shows the v2 card as a form —
+          <span className="text-green-400"> added</span> sections in green,
+          <span className="text-red-400"> removed</span> in red,
+          <span className="text-amber-400"> modified</span> in amber.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <JsonEditor label="Agent Card v1" value={v1Json} onChange={setV1Json} />
-        <JsonEditor label="Agent Card v2" value={v2Json} onChange={setV2Json} />
+        <JsonEditor label="Agent Card v1 (baseline)" value={v1Json} onChange={setV1Json} />
+        <JsonEditor label="Agent Card v2 (new)"      value={v2Json} onChange={setV2Json} />
       </div>
 
       <div className="flex items-center gap-4">
@@ -48,7 +51,7 @@ export default function A2ACardDiffTab() {
         {error && <span className="text-sm text-red-400">{error}</span>}
       </div>
 
-      {result && <A2AResult result={result} leftJson={v1Json} rightJson={v2Json} />}
+      {result && <A2AAnnotatedView result={result} v2Json={v2Json} />}
     </div>
   )
 }

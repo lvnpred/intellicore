@@ -34,8 +34,15 @@ export default function SchemaEvolutionTab() {
       <div>
         <h2 className="text-lg font-bold text-white">Schema Evolution Diff</h2>
         <p className="text-sm text-gray-400 mt-1">
-          Compare two schema versions side by side. Breaking changes (removed fields, type changes) are flagged in red.
+          Resolves <code className="text-gray-300">$ref</code>, merges <code className="text-gray-300">allOf</code>,
+          and strips semantic no-ops (<code className="text-gray-300">minLength:0</code>,{' '}
+          <code className="text-gray-300">required:[]</code>,{' '}
+          <code className="text-gray-300">additionalProperties:true</code>) before diffing.
         </p>
+        <div className="flex flex-wrap gap-3 mt-2 text-xs">
+          <span className="text-red-400 font-medium">Breaking — type changed · constraint tightened · required field added · schema closed</span>
+          <span className="text-green-400 font-medium">Safe — optional field added · enum widened · constraint relaxed</span>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">

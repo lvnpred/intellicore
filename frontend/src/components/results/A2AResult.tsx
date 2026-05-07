@@ -32,12 +32,12 @@ function SectionCard({ name, section }: { name: string; section: A2ASection }) {
 
       {open && hasChanges && (
         <div className="p-3 flex flex-col gap-2 bg-gray-900">
-          {added.map((item: Record<string, unknown>, i) => (
+          {added.map((item, i) => (
             <div key={i} className="px-3 py-2 bg-green-950/50 border border-green-900 rounded-lg text-xs font-mono text-green-300">
               <span className="text-green-500 font-bold">+</span> {JSON.stringify(item)}
             </div>
           ))}
-          {removed.map((item: Record<string, unknown>, i) => (
+          {removed.map((item, i) => (
             <div key={i} className="px-3 py-2 bg-red-950/50 border border-red-900 rounded-lg text-xs font-mono text-red-300">
               <span className="text-red-500 font-bold">−</span> {JSON.stringify(item)}
             </div>
@@ -49,7 +49,7 @@ function SectionCard({ name, section }: { name: string; section: A2ASection }) {
                 {changes.map((c: DiffChange, j: number) => (
                   <div key={j} className="text-xs font-mono text-gray-400">
                     <span className="text-gray-500">{c.path}:</span>{' '}
-                    <span className="text-red-400 line-through">{JSON.stringify(c.old)}</span>{' → '}
+                    <span className="text-red-400 line-through">{JSON.stringify(c.old)}</span>{' '}→{' '}
                     <span className="text-green-400">{JSON.stringify(c.new)}</span>
                   </div>
                 ))}
